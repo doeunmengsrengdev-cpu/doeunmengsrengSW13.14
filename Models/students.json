@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "meng",
+    "age": 20,
+    "gender": "female",
+    "major": "Web base development I",
+    "payment": 1000
+  },
+  {
+    "id": 2,
+    "name": "sreng",
+    "age": 22,
+    "gender": "male",
+    "major": "Oracle database I",
+    "payment": 1200
+  },
+  {
+    "id": 3,
+    "name": "sok",
+    "age": 21,
+    "gender": "male",
+    "major": "Python programming I",
+    "payment": 1100
+  }
+]
