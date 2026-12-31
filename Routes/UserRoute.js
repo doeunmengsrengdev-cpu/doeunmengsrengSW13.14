@@ -21,9 +21,11 @@ route.post("/sendMessage", async(req,res)=>{
         });
         console.log(response.data);
         console.log("User send to Telegram successfully");
+        res.status(200).send("Thank you! Your information was sent successfully. <a href=\"/\">Back</a>");
     }
     catch(error){
         console.error("Error send message", error.response?.data || error.message);
+        res.status(500).send("Sorry, something went wrong while sending. <a href=\"/\">Back</a>");
     }
 });
 

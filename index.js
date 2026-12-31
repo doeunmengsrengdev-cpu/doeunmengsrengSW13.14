@@ -1,22 +1,27 @@
+require('dotenv').config();
 const express = require('express');
+const path = require('path');
+const userRoute = require('./Routes/UserRoute');
+
 const app = express();
-const port = 3000;
-const path = require("path");
-const userRoute = require("./Routes/UserRoute");
+const port = process.env.PORT || 3000;
+const publicDir = path.join(__dirname, 'Public');
+
 app.use(express.json());
-app.use(express.urlencoded({extended: true}));
-app.use(express.static(path.join((__dirname,'Public'))));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(publicDir));
 
 app.get('/', (req, res) => {
-  res.send('NodeJs server is running!');
+  res.sendFile(path.join(publicDir, 'index.html'));
 });
 
 app.use('/', userRoute);
-app.get('/', (res, req)=>{
-  res.sendFile(path.join((__dirname,'Public','index.html')));
-})
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
-// Server startup NodeJs
-module.exports=app;
+
+// Only listen when run directly (node index.js); Vercel imports the app instead.
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
+  });
+}
+
+module.exports = app;
